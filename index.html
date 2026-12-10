@@ -3,55 +3,431 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sample Wedding Page</title>
+    <meta name="theme-color" content="#52000c" />
+    <title>Shanif &amp; Maziya - Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet" />
     <style>
+      :root {
+        --rose-950: #4c0a22;
+        --rose-900: #65172d;
+        --rose-700: #8d4f64;
+        --rose-500: #bd6f7d;
+        --rose-300: #ddaeb7;
+        --rose-200: #edced3;
+        --rose-100: #f5e5e7;
+        --blush: #f9f1e9;
+        --burgundy: #52000c;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        color: #2f3a32;
-        background: #f8f4ed;
+        min-width: 320px;
+        color: var(--rose-950);
+        background: #ede7df;
+        font-family: "Cormorant Garamond", Georgia, serif;
       }
 
-      main {
+      .invitation {
+        width: min(430px, 100%);
         min-height: 100vh;
+        margin: 0 auto;
+        overflow: hidden;
+        background: var(--blush);
+        box-shadow: 0 12px 48px rgba(76, 10, 34, 0.12);
+      }
+
+      .open-overlay {
+        position: fixed;
+        z-index: 100;
+        inset: 0;
         display: grid;
         place-items: center;
+        background: var(--burgundy);
+        cursor: pointer;
+        transition: opacity 0.55s ease, visibility 0.55s ease;
+      }
+      .open-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      .open-overlay picture {
+        display: block;
+        width: min(440px, 100%);
+        height: min(100dvh, 780px);
+        aspect-ratio: 9 / 16;
+      }
+      .open-overlay img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 88vh;
+        overflow: hidden;
+        background: var(--blush);
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(255,255,255,.1), transparent 55%, var(--blush));
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        min-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 9rem 24px 5rem;
         text-align: center;
-        padding: 2rem;
-        box-sizing: border-box;
       }
+      .names {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 0.9;
+      }
+      .names h1 {
+        margin: 0;
+        color: var(--rose-950);
+        font-family: "Alex Brush", cursive;
+        font-size: clamp(42px, 9.5cqw, 52px);
+        font-weight: 500;
+      }
+      .names .ampersand {
+        margin: 8px 0 6px;
+        color: var(--rose-500);
+        font-size: 21px;
+      }
+      .event-label {
+        margin: 18px 0 18px;
+        color: rgba(101, 23, 45, .9);
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+      }
+      .pills { display: flex; flex-direction: column; gap: 8px; }
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border: 1px solid rgba(188, 130, 143, .55);
+        border-radius: 999px;
+        background: rgba(255,255,255,.78);
+        color: var(--rose-950);
+        font-family: "Montserrat", sans-serif;
+        font-size: 11px;
+        backdrop-filter: blur(8px);
+      }
+      .pill svg { width: 14px; height: 14px; color: var(--rose-500); }
 
+      .content {
+        position: relative;
+        z-index: 3;
+        margin-top: -24px;
+        padding: 0 16px 48px;
+      }
       .card {
-        max-width: 680px;
-        padding: 3rem 2rem;
-        border: 1px solid #d8cbb8;
-        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(237, 206, 211, .9);
+        border-radius: 16px;
+        background: rgba(255,255,255,.95);
+        box-shadow: 0 10px 28px rgba(101,23,45,.12);
       }
-
-      h1 {
-        margin: 0.5rem 0;
-        font-size: clamp(2.5rem, 8vw, 5rem);
-        font-weight: normal;
+      .family-card { padding: 20px; text-align: center; }
+      .divider-heart {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        color: var(--rose-300);
       }
-
-      .ampersand {
-        color: #a88c65;
+      .divider-heart::before,
+      .divider-heart::after {
+        content: "";
+        width: 40%;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--rose-200));
       }
-
-      p {
-        font-size: 1.1rem;
-        letter-spacing: 0.08em;
+      .divider-heart::after { background: linear-gradient(to left, transparent, var(--rose-200)); }
+      .family-card p { margin: 0; font-size: 15px; }
+      .family-card .family-title {
+        margin-bottom: 4px;
+        color: #c68d99;
+        font-family: "Montserrat", sans-serif;
+        font-size: 9px;
+        letter-spacing: .16em;
         text-transform: uppercase;
+      }
+      .family-card .line { width: 48px; height: 1px; margin: 14px auto; background: var(--rose-200); }
+
+      .section { margin-top: 32px; text-align: center; }
+      .section-title {
+        margin: 0 0 20px;
+        color: var(--rose-900);
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+      .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .countdown div {
+        padding: 12px 4px 10px;
+        border: 1px solid var(--rose-100);
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 5px 14px rgba(101,23,45,.09);
+      }
+      .countdown strong {
+        display: block;
+        color: var(--rose-900);
+        font-family: "Montserrat", sans-serif;
+        font-size: 20px;
+      }
+      .countdown span {
+        display: block;
+        margin-top: 3px;
+        color: #a66979;
+        font-family: "Montserrat", sans-serif;
+        font-size: 9px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .venue-card { padding: 20px; }
+      .venue-card .venue-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        color: var(--rose-500);
+        font-family: "Montserrat", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .venue-card h3 { margin: 12px 0 3px; font-size: 21px; }
+      .venue-card p { margin: 0; color: #9a5c6d; font-size: 15px; }
+      .directions {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        margin-top: 16px;
+        padding: 10px;
+        border-radius: 999px;
+        background: linear-gradient(to right, #a95c73, #b95e70);
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+        text-decoration: none;
+        box-shadow: 0 6px 14px rgba(101,23,45,.16);
+      }
+
+      .celebrations { margin-top: 34px; text-align: center; }
+      .celebrations-subtitle {
+        color: var(--rose-900);
+        font-family: "Montserrat", sans-serif;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: .22em;
+        text-transform: uppercase;
+      }
+      .celebrations h2 { margin: 5px 0 20px; font-size: 27px; }
+      .timeline {
+        padding: 18px;
+        border: 1px solid var(--rose-200);
+        border-radius: 28px;
+        background: #fffbfb;
+        box-shadow: 0 12px 30px rgba(101,23,45,.12);
+      }
+      .timeline-inner {
+        padding: 22px 16px;
+        border: 1px solid var(--rose-200);
+        border-radius: 18px;
+      }
+      .event { position: relative; }
+      .event + .event { margin-top: 20px; }
+      .sparkle { color: var(--rose-500); font-size: 18px; }
+      .event h3 {
+        margin: 7px 0 4px;
+        color: #82615f;
+        font-family: "Montserrat", sans-serif;
+        font-size: 10px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .event strong { display: block; color: var(--rose-950); font-size: 18px; }
+      .event p { margin: 4px 0 0; color: #816763; font-size: 14px; }
+
+      .memories { margin-top: 34px; text-align: center; }
+      .memories h2 { margin: 0; font-family: "Alex Brush", cursive; font-size: 38px; }
+      .memories p { margin: 8px 18px 16px; color: #816763; font-size: 14px; }
+      .monogram {
+        display: grid;
+        place-items: center;
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 18px;
+        border: 1px solid var(--rose-200);
+        border-radius: 50%;
+        background: var(--blush);
+        color: var(--rose-950);
+        font-family: "Alex Brush", cursive;
+        font-size: 58px;
+        box-shadow: 0 8px 24px rgba(101,23,45,.09);
+      }
+      .memories .blessing { max-width: 320px; margin: 0 auto; }
+
+      @media (min-width: 431px) {
+        .invitation { margin: 24px auto; min-height: calc(100vh - 48px); }
+        .open-overlay picture {
+          width: auto;
+          max-width: 460px;
+          height: 92vh;
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 25px 60px rgba(0,0,0,.25);
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <section class="card" aria-labelledby="couple-name">
-        <p>We are getting married</p>
-        <h1 id="couple-name">Javid <span class="ampersand">&amp;</span> Balkees</h1>
-        <p>December 27, 2026 · Kasaragod</p>
+    <div class="open-overlay" id="openOverlay" role="button" tabindex="0" aria-label="Open invitation">
+      <picture>
+        <source srcset="assets/envelope6.webp" type="image/webp" />
+        <img src="assets/envelope6.gif" alt="Velvet Burgundy invitation envelope" />
+      </picture>
+    </div>
+
+    <main class="invitation">
+      <section class="hero">
+        <img class="hero-bg" src="assets/romantic-blush.webp" alt="" />
+        <div class="hero-content">
+          <div class="names">
+            <h1>Shanif</h1>
+            <span class="ampersand">&amp;</span>
+            <h1>Maziya</h1>
+          </div>
+          <p class="event-label">Wedding Celebration</p>
+          <div class="pills">
+            <div class="pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              <span>Thursday, 31 December 2026</span>
+            </div>
+            <div class="pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>11:00 AM</span>
+            </div>
+          </div>
+        </div>
       </section>
+
+      <div class="content">
+        <section class="card family-card">
+          <div class="divider-heart">♥</div>
+          <p class="family-title">Groom's Family</p>
+          <p>Mr. &amp; Mrs. Shareef KM</p>
+          <div class="line"></div>
+          <p class="family-title">Bride's Family</p>
+          <p>Mr. &amp; Mrs. Ibrahim KT</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Counting Every Moment</h2>
+          <div class="countdown" id="countdown">
+            <div><strong id="days">00</strong><span>Days</span></div>
+            <div><strong id="hours">00</strong><span>Hours</span></div>
+            <div><strong id="minutes">00</strong><span>Mins</span></div>
+            <div><strong id="seconds">00</strong><span>Secs</span></div>
+          </div>
+        </section>
+
+        <section class="section card venue-card">
+          <div class="venue-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Venue
+          </div>
+          <h3>Alliance Auditorium</h3>
+          <p>Seethangoli road<br />Kasaragod Kerala</p>
+          <a class="directions" href="https://share.google/taHISJUAOOPxem268" target="_blank" rel="noopener noreferrer">Get Directions</a>
+        </section>
+
+        <section class="celebrations">
+          <span class="sparkle">✦</span>
+          <p class="celebrations-subtitle">Program of Celebrations</p>
+          <h2>Wedding Celebrations</h2>
+          <div class="timeline">
+            <div class="timeline-inner">
+              <div class="event">
+                <span class="sparkle">✦</span>
+                <h3>The Date</h3>
+                <strong>Thursday, 31 December 2026</strong>
+                <p>Auspicious day of celebration</p>
+              </div>
+              <div class="event">
+                <span class="sparkle">✦</span>
+                <h3>Nikah</h3>
+                <strong>11:00 AM</strong>
+                <p>Solemnization of marriage &amp; blessings</p>
+              </div>
+              <div class="event">
+                <span class="sparkle">✦</span>
+                <h3>Reception</h3>
+                <strong>12:30 PM Onwards</strong>
+                <p>Followed by lunch &amp; celebration</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="memories">
+          <span class="sparkle">✦</span>
+          <p class="celebrations-subtitle">Memories</p>
+          <h2>Moments of Love</h2>
+          <p>Captured memories on our journey to forever</p>
+          <div class="monogram">S &amp; M</div>
+          <p class="blessing">With love &amp; blessings, we look forward to celebrating this joyous occasion with you.</p>
+        </section>
+      </div>
     </main>
+
+    <script>
+      const overlay = document.getElementById("openOverlay");
+      const openInvitation = () => overlay.classList.add("hidden");
+      overlay.addEventListener("click", openInvitation);
+      overlay.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") openInvitation();
+      });
+
+      const target = new Date("2026-12-31T11:00:00");
+      function updateCountdown() {
+        const distance = Math.max(0, target.getTime() - Date.now());
+        const days = Math.floor(distance / 86400000);
+        const hours = Math.floor((distance % 86400000) / 3600000);
+        const minutes = Math.floor((distance % 3600000) / 60000);
+        const seconds = Math.floor((distance % 60000) / 1000);
+        document.getElementById("days").textContent = String(days).padStart(2, "0");
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
   </body>
 </html>
