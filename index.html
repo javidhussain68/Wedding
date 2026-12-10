@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Wedding Page</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        color: #2f3a32;
+        background: #f8f4ed;
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 2rem;
+        box-sizing: border-box;
+      }
+
+      .card {
+        max-width: 680px;
+        padding: 3rem 2rem;
+        border: 1px solid #d8cbb8;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      h1 {
+        margin: 0.5rem 0;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        font-weight: normal;
+      }
+
+      .ampersand {
+        color: #a88c65;
+      }
+
+      p {
+        font-size: 1.1rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card" aria-labelledby="couple-name">
+        <p>We are getting married</p>
+        <h1 id="couple-name">Alex <span class="ampersand">&amp;</span> Jamie</h1>
+        <p>June 15, 2027 · Paris</p>
+      </section>
+    </main>
+  </body>
+</html>
