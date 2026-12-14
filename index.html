@@ -293,6 +293,55 @@
       }
       .memories .blessing { max-width: 320px; margin: 0 auto; }
 
+      .audio-control {
+        position: fixed;
+        z-index: 110;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        display: none;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, .75);
+        border-radius: 50%;
+        background: rgba(82, 0, 12, .92);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(82, 0, 12, .28);
+        backdrop-filter: blur(8px);
+      }
+      .audio-control.visible { display: flex; }
+      .audio-control:focus-visible {
+        outline: 3px solid var(--rose-300);
+        outline-offset: 3px;
+      }
+      .audio-bars {
+        display: flex;
+        height: 20px;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+      }
+      .audio-bars span {
+        width: 3px;
+        height: 8px;
+        border-radius: 999px;
+        background: currentColor;
+        animation: audio-wave .8s ease-in-out infinite alternate;
+      }
+      .audio-bars span:nth-child(2) { height: 16px; animation-delay: -.35s; }
+      .audio-bars span:nth-child(3) { height: 12px; animation-delay: -.55s; }
+      .audio-bars span:nth-child(4) { height: 18px; animation-delay: -.15s; }
+      .audio-control.muted .audio-bars span {
+        height: 3px;
+        animation: none;
+      }
+      @keyframes audio-wave {
+        from { transform: scaleY(.35); }
+        to { transform: scaleY(1); }
+      }
+
       @media (min-width: 431px) {
         .invitation { margin: 24px auto; min-height: calc(100vh - 48px); }
         .open-overlay picture {
@@ -406,12 +455,47 @@
       </div>
     </main>
 
+    <audio id="weddingAudio" src="assets/song.mp3" loop preload="auto"></audio>
+    <button class="audio-control" id="audioControl" type="button" aria-label="Mute wedding music" aria-pressed="false">
+      <span class="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+    </button>
+
     <script>
       const overlay = document.getElementById("openOverlay");
-      const openInvitation = () => overlay.classList.add("hidden");
+      const weddingAudio = document.getElementById("weddingAudio");
+      const audioControl = document.getElementById("audioControl");
+      let hasOpened = false;
+
+      const openInvitation = () => {
+        if (hasOpened) return;
+        hasOpened = true;
+        overlay.classList.add("hidden");
+        audioControl.classList.add("visible");
+        weddingAudio.play().catch(() => {
+          audioControl.classList.add("muted");
+          audioControl.setAttribute("aria-label", "Play wedding music");
+          audioControl.setAttribute("aria-pressed", "true");
+        });
+      };
       overlay.addEventListener("click", openInvitation);
       overlay.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") openInvitation();
+      });
+
+      audioControl.addEventListener("click", () => {
+        if (weddingAudio.paused) {
+          weddingAudio.play().catch(() => {});
+          weddingAudio.muted = false;
+        } else {
+          weddingAudio.muted = !weddingAudio.muted;
+        }
+
+        const muted = weddingAudio.muted || weddingAudio.paused;
+        audioControl.classList.toggle("muted", muted);
+        audioControl.setAttribute("aria-label", muted ? "Play wedding music" : "Mute wedding music");
+        audioControl.setAttribute("aria-pressed", String(muted));
       });
 
       const target = new Date("2026-12-27T11:00:00");
